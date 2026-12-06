@@ -6,8 +6,8 @@ import Skills from './contents/skills';
 import { NextSeo } from 'next-seo';
 
 import BaseLayout from '@/components/layouts/base';
-import ContainerLayout from '@/components/layouts/container';
-import KentMiguelHeader from '@/components/pages/home/header';
+import ResumeHero from '@/components/pages/resume/resume-hero';
+import ResumeShell from '@/components/pages/resume/resume-shell';
 
 const Resume = () => {
   return (
@@ -34,11 +34,11 @@ const Resume = () => {
       />
 
       <BaseLayout subtitle="Resume" pageSlug="/resume">
-        <ContainerLayout className="flex flex-col space-y-4">
-          <KentMiguelHeader />
+        <ResumeShell>
+          <ResumeHero />
           <Skills />
           <Experience />
-        </ContainerLayout>
+        </ResumeShell>
       </BaseLayout>
     </>
   );
