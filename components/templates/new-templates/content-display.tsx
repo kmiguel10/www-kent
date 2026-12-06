@@ -3,6 +3,8 @@ import React, { ReactNode } from 'react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
+import { Reveal } from '@/components/common/fx/motion';
+
 /** Props */
 interface Props {
   children?: ReactNode;
@@ -14,6 +16,10 @@ interface Props {
   button?: ReactNode;
 }
 
+/**
+ * Card used across Home and Projects: icon tile, serif name, mono description,
+ * optional body and a hairline footer with tags + action.
+ */
 const ContentDisplay = ({
   children,
   className,
@@ -24,29 +30,34 @@ const ContentDisplay = ({
   button,
 }: Props) => {
   return (
-    <div
-      className={twMerge(
-        clsx('border-gray-6 bg-gray-2 flex w-64 flex-col overflow-hidden rounded-xl border'),
-        className,
-      )}
+    <Reveal
+      className={twMerge(clsx('site-card group flex w-64 flex-col overflow-hidden'), className)}
     >
       {/** Header */}
-      <div className="border-gray-7 flex h-[4.5rem] items-center space-x-2.5 border-b px-4">
+      <div className="flex min-h-[4.5rem] items-center space-x-3 border-b border-gray-6 px-4 py-3">
         {/* Symbol */}
-        <div className="border-gray-6 bg-gray-3 text-gray-11 flex h-10 w-10 items-center justify-center rounded border">
-          <div className="flex h-6 w-6 items-center justify-center">{symbol}</div>
+        <div className="flex h-10 w-10 flex-none items-center justify-center rounded border border-gray-6 bg-gray-3 text-gray-11 transition-colors duration-150 group-hover:border-[color-mix(in_srgb,var(--acc)_50%,var(--line))] group-hover:text-[var(--acc)]">
+          <div className="flex h-5 w-5 items-center justify-center [&>svg]:h-5 [&>svg]:w-5">
+            {symbol}
+          </div>
         </div>
         {/* Name + description */}
-        <div>
-          <div className="text-gray-12 line-clamp-1 text-ellipsis font-medium">{name}</div>
-          <div className="text-gray-11 line-clamp-1 text-ellipsis text-sm">{description}</div>
+        <div className="min-w-0">
+          <div className="site-serif line-clamp-1 text-ellipsis text-[17px] leading-tight text-gray-12">
+            {name}
+          </div>
+          {description ? (
+            <div className="line-clamp-1 text-ellipsis text-[11.5px] text-gray-10">
+              {description}
+            </div>
+          ) : null}
         </div>
       </div>
       {/** Body */}
       <div className="w-full grow">{children}</div>
       {/* Footer */}
       {tags || button ? (
-        <div className="border-gray-6 flex h-10 items-center justify-between border-t p-2">
+        <div className="flex h-11 items-center justify-between border-t border-gray-6 px-3">
           {/* Tags */}
           <div className="flex items-center space-x-1">{tags ? tags.map((tag) => tag) : null}</div>
 
@@ -54,7 +65,7 @@ const ContentDisplay = ({
           {button}
         </div>
       ) : null}
-    </div>
+    </Reveal>
   );
 };
 

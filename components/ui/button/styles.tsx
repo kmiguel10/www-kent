@@ -18,7 +18,7 @@ export const buttonVariants = cva(
     'flex',
     'justify-center',
     'items-center',
-    'font-medium',
+    'font-normal',
     'no-underline',
     'transition-colors',
     'focus-visible:outline-none',

@@ -1,5 +1,6 @@
 import type { NextPage } from 'next';
 
+import PageHeader from '@/components/common/page-header';
 import BaseLayout from '@/components/layouts/base';
 import ContainerLayout from '@/components/layouts/container';
 import FitnessDashboard from '@/components/pages/fitness/fitness-dashboard';
@@ -88,15 +89,14 @@ const FitnessPage: NextPage = () => {
   return (
     <BaseLayout subtitle="Fitness" pageSlug="/fitness">
       <ContainerLayout className="flex flex-col space-y-6">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-gray-12 md:text-4xl">
-            Fitness
-          </h1>
-          <p className="mt-2 text-gray-11">
-            Training data synced from Strava, Garmin, and WHOOP.
-          </p>
+        <PageHeader
+          label="~/fitness"
+          title="Fitness"
+          description="Training data synced from Strava, Garmin, and WHOOP."
+        />
+        <div className="site-dash">
+          <FitnessDashboard />
         </div>
-        <FitnessDashboard />
       </ContainerLayout>
     </BaseLayout>
   );

@@ -41,7 +41,8 @@ module.exports = {
         12: 'repeat(12, minmax(0, 1fr))',
       },
       fontFamily: {
-        sans: ['var(--inter-font)', ...fontFamily.sans],
+        sans: ['var(--site-mono)', 'var(--inter-font)', ...fontFamily.sans],
+        serif: ['Platypi', 'Georgia', 'Times New Roman', 'serif'],
         mono: ['var(--fira-code-font)', ...fontFamily.mono],
       },
       colors: {
@@ -80,6 +81,8 @@ module.exports = {
         },
       },
       borderRadius: {
+        xl: '8px',
+        '2xl': '10px',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Reveal, ScrambleLabel } from '@/components/pages/resume/motion';
+import { Reveal, ScrambleLabel } from '@/components/common/fx/motion';
 import styles from '@/components/pages/resume/resume.module.css';
 
 const AREAS = [

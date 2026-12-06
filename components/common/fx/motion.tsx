@@ -8,7 +8,6 @@ import {
   useState,
 } from 'react';
 
-import styles from './resume.module.css';
 import clsx from 'clsx';
 
 // -----------------------------------------------------------------------------
@@ -76,7 +75,7 @@ export const Reveal = forwardRef<HTMLElement, RevealProps>(
     return (
       <Tag
         ref={setRefs as never}
-        className={clsx(styles.reveal, visible && styles.revealIn, className)}
+        className={clsx('site-reveal', visible && 'site-reveal-in', className)}
         style={{ transitionDelay: `${delay}ms`, ...style }}
         {...rest}
       >
@@ -124,7 +123,7 @@ export const Typewriter: FC<{ text: string; speed?: number; startDelay?: number 
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {shown}
-        <span className={styles.caret} />
+        <span className="site-caret" />
       </span>
     </span>
   );
@@ -136,10 +135,11 @@ export const Typewriter: FC<{ text: string; speed?: number; startDelay?: number 
 
 const GLYPHS = '#$%&*+<>/\\=_01';
 
-export const ScrambleLabel: FC<{ children: string; as?: 'h2' | 'h3' | 'div' }> = ({
-  children,
-  as = 'div',
-}) => {
+export const ScrambleLabel: FC<{
+  children: string;
+  as?: 'h2' | 'h3' | 'div';
+  className?: string;
+}> = ({ children, as = 'div', className }) => {
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLElement | null>(null);
   const [text, setText] = useState(children);
@@ -180,7 +180,7 @@ export const ScrambleLabel: FC<{ children: string; as?: 'h2' | 'h3' | 'div' }> =
 
   const Tag = as;
   return (
-    <Tag ref={ref as never} className={styles.label} aria-label={children}>
+    <Tag ref={ref as never} className={clsx('site-label', className)} aria-label={children}>
       <span aria-hidden="true">{text}</span>
     </Tag>
   );

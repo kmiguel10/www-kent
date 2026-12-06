@@ -3,7 +3,7 @@ import React from 'react';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import clsx from 'clsx';
 
-import { Reveal, ScrambleLabel } from '@/components/pages/resume/motion';
+import { Reveal, ScrambleLabel } from '@/components/common/fx/motion';
 import styles from '@/components/pages/resume/resume.module.css';
 
 // -----------------------------------------------------------------------------
@@ -225,7 +225,7 @@ const Experience = () => {
                   <div className={styles.contentInner}>
                     {group.years?.map((y) => (
                       <div key={y.year}>
-                        <div className={`${styles.label} ${styles.year}`}>{y.year}</div>
+                        <div className={`site-label ${styles.year}`}>{y.year}</div>
                         {y.projects.map((p) => (
                           <ProjectBlock key={p.title} project={p} />
                         ))}
