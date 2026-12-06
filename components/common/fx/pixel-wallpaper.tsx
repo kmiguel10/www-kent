@@ -1,64 +1,34 @@
 import { type FC, useEffect, useRef } from 'react';
 
 import { usePrefersReducedMotion } from './motion';
-import styles from './resume.module.css';
-
-// -----------------------------------------------------------------------------
-// Sprite: an original 10×10 pixel runner, two stride frames
-// -----------------------------------------------------------------------------
-
-const FRAMES = [
-  [
-    '.....XX...',
-    '.....XX...',
-    '....XXXX..',
-    '...X.XX.X.',
-    '..X..XX...',
-    '.....XX...',
-    '....X..X..',
-    '...X....X.',
-    '..X......X',
-    '.X........',
-  ],
-  [
-    '.....XX...',
-    '.....XX...',
-    '....XXX...',
-    '....XXXX..',
-    '...X.XX...',
-    '.....XX...',
-    '.....XX...',
-    '.....X.X..',
-    '....X..X..',
-    '....X.....',
-  ],
-];
+import type { Sprite } from './sprites';
 
 const PX = 3; // pixel size
-const GX = 132; // tile spacing
+const GX = 136; // tile spacing
 const GY = 104;
 const RADIUS = 230; // cursor glow radius
+const BASE_ALPHA = 0.06;
 
-type Props = { theme: 'dark' | 'light' };
+type Props = { sprites: Sprite[] };
 
 // -----------------------------------------------------------------------------
-// Component: tiled runners drift slowly; tiles near the cursor glow and run
+// Component: a fixed, full-viewport canvas of tiled pixel sprites. The field
+// drifts slowly; tiles near the cursor glow in the accent and step to their
+// active frame. ~20fps, paused while the tab is hidden, off for reduced motion.
 // -----------------------------------------------------------------------------
 
-const PixelWallpaper: FC<Props> = ({ theme }) => {
+const PixelWallpaper: FC<Props> = ({ sprites }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx || reduced) return;
+    if (!canvas || !ctx || reduced || sprites.length === 0) return;
 
-    const host = canvas.parentElement as HTMLElement;
-    const css = getComputedStyle(host);
+    const css = getComputedStyle(document.documentElement);
     const ink = css.getPropertyValue('--ink').trim() || '#dddbd4';
     const glow = css.getPropertyValue('--glow').trim() || '157, 154, 242';
-    const baseAlpha = theme === 'dark' ? 0.06 : 0.08;
 
     let width = 0;
     let height = 0;
@@ -84,7 +54,7 @@ const PixelWallpaper: FC<Props> = ({ theme }) => {
       mx = my = -9999;
     };
 
-    const drawSprite = (frame: string[], x: number, y: number) => {
+    const drawFrame = (frame: string[], x: number, y: number) => {
       for (let r = 0; r < frame.length; r++) {
         const row = frame[r];
         for (let c = 0; c < row.length; c++) {
@@ -95,26 +65,26 @@ const PixelWallpaper: FC<Props> = ({ theme }) => {
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
-      if (document.hidden || now - last < 50) return; // ~20fps is plenty for stepped motion
+      if (document.hidden || now - last < 50) return;
       last = now;
-      const elapsed = (now - t0) / 1000;
-      const driftX = (elapsed * 6) % GX;
-      const stride = Math.floor(now / 180) % 2; // stepped run cycle
+      const driftX = (((now - t0) / 1000) * 6) % GX;
+      const tick = Math.floor(now / 220) % 2; // stepped two-frame cycle
       ctx.clearRect(0, 0, width, height);
 
       for (let row = -1; row * GY < height + GY; row++) {
         const y = row * GY + 18;
         const offset = row % 2 ? GX / 2 : 0;
-        for (let x = -GX * 2 + offset + driftX; x < width + GX; x += GX) {
-          const d = Math.hypot(x + 15 - mx, y + 15 - my);
-          const near = Math.max(0, 1 - d / RADIUS);
+        let col = 0;
+        for (let x = -GX * 2 + offset + driftX; x < width + GX; x += GX, col++) {
+          const sprite = sprites[Math.abs(row * 3 + col) % sprites.length];
+          const near = Math.max(0, 1 - Math.hypot(x + 15 - mx, y + 12 - my) / RADIUS);
           if (near > 0) {
-            ctx.fillStyle = `rgba(${glow}, ${(baseAlpha + near * 0.5).toFixed(3)})`;
-            drawSprite(FRAMES[near > 0.2 ? stride : 0], x, y - (near > 0.2 && stride ? 1 : 0));
+            ctx.fillStyle = `rgba(${glow}, ${(BASE_ALPHA + near * 0.5).toFixed(3)})`;
+            drawFrame(sprite.frames[near > 0.2 ? tick : 0], x, y);
           } else {
-            ctx.globalAlpha = baseAlpha;
+            ctx.globalAlpha = BASE_ALPHA;
             ctx.fillStyle = ink;
-            drawSprite(FRAMES[0], x, y);
+            drawFrame(sprite.frames[0], x, y);
             ctx.globalAlpha = 1;
           }
         }
@@ -133,10 +103,16 @@ const PixelWallpaper: FC<Props> = ({ theme }) => {
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
     };
-  }, [theme, reduced]);
+  }, [sprites, reduced]);
 
   if (reduced) return null;
-  return <canvas ref={ref} className={styles.wallpaper} aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 h-screen w-screen"
+    />
+  );
 };
 
 export default PixelWallpaper;

@@ -3,6 +3,219 @@
 @tailwind utilities;
 
 @layer base {
+  /* ---------------------------------------------------------------------------
+   * Site design system (dark-first): teal-black paper, warm off-white ink,
+   * one periwinkle accent. Overrides the Radix gray + blue scales so every
+   * existing `gray-*` / `blue-*` utility picks up the palette.
+   * ------------------------------------------------------------------------ */
+  .dark {
+    --gray1: 190deg 14.3% 8.2%;
+    --gray2: 188.6deg 13.2% 10.4%;
+    --gray3: 187.5deg 13.3% 11.8%;
+    --gray4: 186deg 13.2% 14.9%;
+    --gray5: 185deg 14% 16.9%;
+    --gray6: 185deg 12.5% 18.8%;
+    --gray7: 185deg 10.3% 22.7%;
+    --gray8: 184.6deg 10.1% 25.3%;
+    --gray9: 184.6deg 7% 36.3%;
+    --gray10: 174.5deg 4.7% 45.7%;
+    --gray11: 145.7deg 4% 65.3%;
+    --gray12: 46.7deg 11.7% 84.9%;
+
+    --blue1: 240deg 21.6% 10%;
+    --blue2: 243.8deg 25.8% 12.2%;
+    --blue3: 240deg 37.1% 20.6%;
+    --blue4: 237deg 43.5% 27.1%;
+    --blue5: 237.3deg 41.1% 32%;
+    --blue6: 238.3deg 36.8% 37.3%;
+    --blue7: 239.2deg 34.5% 43.7%;
+    --blue8: 240.7deg 36.6% 52.4%;
+    --blue9: 242.1deg 50.9% 56.1%;
+    --blue10: 242.1deg 56.8% 61%;
+    --blue11: 243.2deg 100% 85.3%;
+    --blue12: 244deg 93.8% 93.7%;
+
+    /* Semantic tokens used by the site components */
+    --bg: #121718;
+    --card: #1a2122;
+    --card2: #212a2b;
+    --ink: #dddbd4;
+    --mute: #848e8d;
+    --line: #2d3738;
+    --acc: #9d9af2;
+    --warn: #e6a65e;
+    --bad: #ef7f78;
+    --ok: #86c8a0;
+    --dot: #1b2223;
+    --glow: 157, 154, 242;
+    --ease: cubic-bezier(0.45, 0.05, 0.25, 1);
+    --serif: 'Platypi', Georgia, 'Times New Roman', serif;
+    color-scheme: dark;
+  }
+
+  html {
+    letter-spacing: -0.01em;
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-attachment: fixed;
+  }
+
+  b,
+  strong {
+    font-weight: 500;
+  }
+}
+
+@layer components {
+  /* `# label ─────` section header */
+  .site-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 0.9rem;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--mute);
+    text-transform: lowercase;
+    letter-spacing: 0;
+  }
+  .site-label::before {
+    content: '#';
+  }
+  .site-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Card surface with an accent glow on hover */
+  .site-card {
+    position: relative;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: border-color 0.12s, box-shadow 0.3s var(--ease);
+  }
+  .site-card:hover {
+    border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+    box-shadow: 0 0 0 1px rgba(var(--glow), 0.08), 0 14px 36px -22px rgba(var(--glow), 0.55);
+  }
+
+  .site-serif {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Blinking block caret for typed text */
+  .site-caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.14em;
+    background: var(--acc);
+    animation: site-blink 1s step-end infinite;
+  }
+
+  /* Scroll/enter reveal */
+  /* Only hide before reveal once JS is running (html.js is set in _document),
+     so content is never invisible without JavaScript. */
+  html.js .site-reveal {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .site-reveal {
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  html.js .site-reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* `>` bullets */
+  .site-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-bullets > li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin: 0 0 0.4rem;
+  }
+  .site-bullets > li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--acc);
+  }
+
+  /* Dashboards (fitness, Athlete OS): give existing panels the shared card
+     treatment without touching each panel component. */
+  .site-dash [class~='rounded-2xl'][class~='border-gray-6'],
+  .site-dash [class~='rounded-xl'][class~='border-gray-6'] {
+    transition: border-color 0.12s, box-shadow 0.3s var(--ease);
+  }
+  .site-dash section[class~='rounded-2xl'][class~='border-gray-6']:hover {
+    border-color: color-mix(in srgb, var(--acc) 40%, var(--line));
+    box-shadow: 0 0 0 1px rgba(var(--glow), 0.06), 0 14px 36px -24px rgba(var(--glow), 0.5);
+  }
+  .site-dash section > header h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes site-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes site-dot-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes site-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--glow), 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(var(--glow), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.js .site-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .site-caret {
+    display: none;
+  }
 }
 
 @keyframes fade-in {
@@ -18,12 +231,18 @@
 html,
 body,
 main {
-  @apply bg-gray-1 text-gray-12;
+  @apply text-gray-12;
   font-weight: 300;
 }
 
+/* Only the root paints the page background so the pixel wallpaper canvas
+   (fixed, z-index -10) can show through every layout. */
+html {
+  @apply bg-gray-1;
+}
+
 * {
-  @apply selection:bg-[#FF00FF] selection:text-white;
+  @apply selection:bg-blue-11 selection:text-gray-1;
   box-sizing: border-box;
 }
 

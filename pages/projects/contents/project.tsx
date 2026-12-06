@@ -121,7 +121,7 @@ export default function Project() {
           className="col-span-2 w-full min-[960px]:w-64"
           symbol={d.symbol}
           name={d.name}
-          description={d.description}
+          description={d.description || `build #${String(d.id).padStart(2, '0')}`}
           button={
             <Button
               size="sm"
@@ -133,8 +133,8 @@ export default function Project() {
             </Button>
           }
         >
-          <div className="p-4 text-sm text-gray-11">
-            <p className="overflow-auto ">{d.body}</p>
+          <div className="p-4 text-[12.5px] leading-relaxed text-gray-11">
+            <p className="overflow-auto">{d.body}</p>
           </div>
         </ContentDisplay>
       ))}

@@ -1,5 +1,5 @@
 import type { AppProps } from 'next/app';
-import { Fira_Code, Inter } from 'next/font/google';
+import { Chivo_Mono, Fira_Code, Inter } from 'next/font/google';
 import type { FC } from 'react';
 
 import { darkTheme, getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
@@ -47,6 +47,12 @@ const inter = Inter({
   subsets: ['latin'],
 });
 
+const chivoMono = Chivo_Mono({
+  variable: '--site-mono',
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+});
+
 const firaCode = Fira_Code({
   variable: '--fira-code-font',
   subsets: ['latin'],
@@ -66,7 +72,7 @@ const App: FC<AppProps> = ({ Component, pageProps }) => {
         defaultTitle="Kent Miguel"
         description={DESCRIPTION}
         canonical="https://kentmiguel.com"
-        themeColor="#000"
+        themeColor="#121718"
         openGraph={{
           type: 'website',
           locale: 'en_US',
@@ -98,13 +104,14 @@ const App: FC<AppProps> = ({ Component, pageProps }) => {
 
       <style jsx global>{`
         html {
-          font-family: ${inter.style.fontFamily};
+          font-family: ${chivoMono.style.fontFamily}, ${inter.style.fontFamily}, ui-monospace,
+            monospace;
         }
       `}</style>
 
       <WagmiConfig client={client}>
         <RainbowKitProvider modalSize="compact" chains={chains} theme={darkTheme()}>
-          <main className={clsx(inter.variable, firaCode.variable)}>
+          <main className={clsx(inter.variable, chivoMono.variable, firaCode.variable)}>
             <Component {...pageProps} />
           </main>
           <Toaster />

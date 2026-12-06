@@ -29,7 +29,7 @@ const Logo: FC<LogoProps> = ({ className, href = '/' }) => {
   return (
     <Link
       href={href}
-      className={clsx(twMerge('h-8 w-8 hover:brightness-75', className))}
+      className={clsx(twMerge('h-8 w-8 transition-[filter] hover:brightness-125', className))}
       aria-label="Home"
     >
       <svg
@@ -46,9 +46,9 @@ const Logo: FC<LogoProps> = ({ className, href = '/' }) => {
       >
         <title>kentmiguel</title>
         <desc>kentmiguel logo.</desc>
-        <rect x="1" y="1" width="126" height="126" rx="15" fill="#161616" />
+        <rect x="1" y="1" width="126" height="126" rx="15" style={{ fill: 'var(--card)' }} />
         <path
-          fill="#000000"
+          style={{ fill: 'var(--card)' }}
           opacity="1.000000"
           stroke="none"
           d="
@@ -108,7 +108,7 @@ M53.689972,107.502686
 z"
         />
         <path
-          fill="#277527"
+          style={{ fill: 'var(--acc)' }}
           opacity="1.000000"
           stroke="none"
           d="
@@ -142,7 +142,7 @@ M187.440186,115.516144
 z"
         />
         <path
-          fill="#277527"
+          style={{ fill: 'var(--acc)' }}
           opacity="1.000000"
           stroke="none"
           d="

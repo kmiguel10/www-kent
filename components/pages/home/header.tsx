@@ -3,123 +3,66 @@ import type { FC } from 'react';
 
 import { Download, Github, Linkedin } from 'lucide-react';
 
+import { Reveal, Typewriter } from '@/components/common/fx/motion';
 import KentMiguelAvatar from '@/components/common/kentmiguel-avatar';
-import { Button } from '@/components/ui';
+
+const LINK =
+  'inline-flex items-center gap-1.5 rounded border border-gray-6 bg-gray-3 px-3 py-1.5 text-xs text-gray-12 transition-colors duration-100 hover:border-[var(--acc)] hover:text-[var(--acc)] focus-visible:border-[var(--acc)] focus-visible:text-[var(--acc)] focus-visible:outline-none [&>svg]:h-3.5 [&>svg]:w-3.5';
+
+// -----------------------------------------------------------------------------
+// Component: profile hero shared by Home, Resume and Projects
+// -----------------------------------------------------------------------------
 
 const KentMiguelHeader: FC = () => {
   const currentPath = usePathname();
+
   return (
-    <div className="relative flex flex-col items-center rounded-xl border border-gray-6 bg-gray-2 p-3 md:flex-row md:justify-between md:rounded-2xl md:p-6">
-      <div className="jumbo absolute inset-0 z-0 opacity-50"></div>
-      <div className="relative z-10 flex h-full w-full items-center">
-        <div className="flex w-full items-center">
-          {/* Avatar (desktop) */}
-          <KentMiguelAvatar className="mr-4 hidden md:block" size={56} />
-          {/* Avatar (mobile) */}
-          <KentMiguelAvatar className="mr-2 md:hidden" size={40} />
-          <div>
-            <div className="text-base font-semibold md:text-2xl">Kent Miguel</div>
-            <span className="mt-0.5 text-sm text-gray-11 md:mt-1 md:text-base">
-              Software Engineer · American Express
-              {/* Working on{' '} */}
-              {/* <LinkPreview
-              className="font-medium text-gray-12 hover:underline"
-              href="https://waterfall.market"
-              src="/static/waterfall-market-preview.webp"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Waterfall
-            </LinkPreview>{' '}
-            and{' '}
-            <LinkPreview
-              className="font-medium text-gray-12 hover:underline"
-              href="https://curta.wtf"
-              src="/static/curta-wtf-preview.webp"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Curta
-            </LinkPreview>
-            . */}
-            </span>
+    <Reveal
+      as="section"
+      aria-label="Kent Miguel"
+      className="site-card flex flex-col gap-5 p-5 md:flex-row md:items-end md:justify-between md:p-7"
+    >
+      <div className="flex items-center gap-4">
+        <KentMiguelAvatar className="hidden md:block" size={64} />
+        <KentMiguelAvatar className="md:hidden" size={48} />
+        <div>
+          <h1 className="site-serif text-[30px] leading-[1.05] text-gray-12 md:text-[46px]">
+            Kent Miguel
+          </h1>
+          <div className="mt-1.5 min-h-[1.65em] text-[13px] text-gray-12">
+            <Typewriter text="> Software Engineer · American Express" />
           </div>
         </div>
       </div>
 
-      {/* Links (Desktop) */}
-      <div className="hidden space-x-2 md:flex">
-        <Button
-          intent="primary"
+      <div className="flex flex-wrap gap-2">
+        <a
+          className={LINK}
           href="https://www.linkedin.com/in/kent-miguel/"
-          leftIcon={<Linkedin />}
-          newTab
+          target="_blank"
+          rel="noreferrer noopener"
         >
-          LinkedIn
-        </Button>
-        <Button
+          <Linkedin aria-hidden="true" /> LinkedIn
+        </a>
+        <a
+          className={LINK}
           href="https://github.com/kmiguel10"
-          leftIcon={<Github />}
-          intent="success"
-          variant="primary"
-          newTab
+          target="_blank"
+          rel="noreferrer noopener"
         >
-          GitHub
-        </Button>
+          <Github aria-hidden="true" /> GitHub
+        </a>
         {currentPath === '/resume' && (
-          <Button
-            size="md"
-            className="w-full"
-            leftIcon={<Download />}
-            intent="success"
-            variant="outline"
-            newTab
+          <a
+            className={`${LINK} site-serif text-sm text-[var(--acc)]`}
+            href="/kentmiguel.pdf"
+            download
           >
-            <a href="/kentmiguel.pdf" download>
-              Resume
-            </a>
-          </Button>
+            <Download aria-hidden="true" /> Resume
+          </a>
         )}
       </div>
-      {/* Links (Mobile) */}
-      <div className="mt-4 flex w-full space-x-2 md:hidden">
-        <Button
-          size="md"
-          intent="primary"
-          className="w-full"
-          href="https://www.linkedin.com/in/kent-miguel/"
-          leftIcon={<Linkedin />}
-          newTab
-        >
-          LinkedIn
-        </Button>
-        <Button
-          size="md"
-          className="w-full"
-          intent="success"
-          variant="primary"
-          href="https://github.com/kmiguel10"
-          leftIcon={<Github />}
-          newTab
-        >
-          GitHub
-        </Button>
-        {currentPath === '/resume' && (
-          <Button
-            size="md"
-            className="w-full"
-            leftIcon={<Download />}
-            intent="success"
-            variant="outline"
-            newTab
-          >
-            <a href="/kentmiguel.pdf" download>
-              Resume
-            </a>
-          </Button>
-        )}
-      </div>
-    </div>
+    </Reveal>
   );
 };
 

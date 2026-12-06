@@ -1,4 +1,3 @@
-import type { NextPage } from 'next';
 import React from 'react';
 
 import Experience from './contents/experience';
@@ -6,8 +5,8 @@ import Skills from './contents/skills';
 import { NextSeo } from 'next-seo';
 
 import BaseLayout from '@/components/layouts/base';
-import ResumeHero from '@/components/pages/resume/resume-hero';
-import ResumeShell from '@/components/pages/resume/resume-shell';
+import ContainerLayout from '@/components/layouts/container';
+import KentMiguelHeader from '@/components/pages/home/header';
 
 const Resume = () => {
   return (
@@ -34,11 +33,11 @@ const Resume = () => {
       />
 
       <BaseLayout subtitle="Resume" pageSlug="/resume">
-        <ResumeShell>
-          <ResumeHero />
+        <ContainerLayout className="flex flex-col space-y-4">
+          <KentMiguelHeader />
           <Skills />
           <Experience />
-        </ResumeShell>
+        </ContainerLayout>
       </BaseLayout>
     </>
   );

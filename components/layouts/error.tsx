@@ -1,8 +1,9 @@
 import type { FC, ReactNode } from 'react';
 
+import { Reveal, ScrambleLabel, Typewriter } from '@/components/common/fx/motion';
+import HomeLink from '@/components/common/home-link';
 import BaseLayout from '@/components/layouts/base';
 import ContainerLayout from '@/components/layouts/container';
-import { Button } from '@/components/ui';
 
 // -----------------------------------------------------------------------------
 // Props
@@ -24,23 +25,22 @@ const ErrorLayout: FC<ErrorLayoutProps> = ({ statusCode, children }) => {
   return (
     <BaseLayout title="Kent Miguel Error" subtitle={statusCode?.toString()}>
       <ContainerLayout className="flex flex-col items-center justify-center">
-        <h1 className="text-3xl font-medium text-gray-12 md:text-5xl">
-          <pre className="rounded-lg border border-gray-6 bg-gray-4 p-2 md:rounded-xl md:p-3">
-            {header}
-          </pre>
-        </h1>
-        <a
-          className="mt-2 text-center font-mono text-base font-medium text-red-9 hover:underline md:mt-4 md:text-xl"
-          href={`https://sig.eth.samczsun.com/api/v1/signatures?all=true&function=${message}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          FAIL. REASON: {message}
-        </a>
-        <Button href="/" size="md" variant="secondary" intent="primary" className="mt-6">
-          Return home
-        </Button>
-        {children}
+        <Reveal className="site-card flex w-full max-w-xl flex-col gap-4 p-5 md:p-7">
+          <ScrambleLabel>{`error ${statusCode ?? ''}`.trim()}</ScrambleLabel>
+          <h1 className="min-h-[1.3em] text-2xl text-gray-12 md:text-4xl">
+            <Typewriter text={header} speed={45} />
+          </h1>
+          <a
+            className="w-fit text-sm text-[var(--bad)] underline-offset-4 hover:underline md:text-base"
+            href={`https://sig.eth.samczsun.com/api/v1/signatures?all=true&function=${message}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {'> '}FAIL. REASON: {message}
+          </a>
+          <HomeLink />
+          {children}
+        </Reveal>
       </ContainerLayout>
     </BaseLayout>
   );
